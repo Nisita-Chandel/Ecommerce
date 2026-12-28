@@ -4,6 +4,8 @@ import { clearCart } from "../store/cartSlice";
 import { useNavigate } from "react-router-dom";
 import API from "../api/adminApi";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 const CheckoutPage = () => {
   const cartItems = useSelector((state) => state.cart.items);
   const dispatch = useDispatch();
@@ -67,7 +69,7 @@ const CheckoutPage = () => {
     // 1️⃣ Create Razorpay order
     let razorpayOrder;
     try {
-      const res = await fetch("http://localhost:5000/api/payment/order", {
+      const res = await fetch(`${API_URL}/payment/order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount: total }),
