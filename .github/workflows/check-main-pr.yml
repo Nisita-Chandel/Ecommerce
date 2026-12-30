@@ -1,0 +1,28 @@
+
+name: Restrict PR to Main
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-source-branch:
+    name: Allow Only 'check' Branch
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify PR source branch is 'check'
+        env:
+          SOURCE_BRANCH: ${{ github.head_ref }}
+          TARGET_BRANCH: ${{ github.base_ref }}
+        run: |
+          echo "PR Source Branch: $SOURCE_BRANCH"
+          echo "PR Target Branch: $TARGET_BRANCH"
+
+          if [ "$SOURCE_BRANCH" != "check" ]; then
+            echo "ERROR: Only PRs from check branch are allowed into main!"
+            exit 1
+          fi
+
+          echo "PR source branch verified successfully!"
